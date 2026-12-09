@@ -4,7 +4,7 @@ import Components from 'unplugin-vue-components/vite'
 import { AntDesignVueResolver } from 'unplugin-vue-components/resolvers'
 
 export default defineNuxtConfig({
-  modules: ['@pinia/nuxt'],
+  modules: ['@pinia/nuxt', '@vite-pwa/nuxt'],
   css: ['~/assets/css/main.css'],
   vite: {
     plugins: [
@@ -33,9 +33,6 @@ export default defineNuxtConfig({
       ],
     },
   },
-  // build: {
-  //   transpile: ['ant-design-vue'], // SSR 時避免 ESM/CJS 相關報錯
-  // },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
   devServer: {
@@ -55,6 +52,35 @@ export default defineNuxtConfig({
           content: 'width=device-width, initial-scale=1, viewport-fit=cover',
         }
       ]
+    }
+  },
+  pwa: {
+    registerType: 'autoUpdate', // 有新版本時自動更新
+    manifest: {
+      name: '萬能行事曆', // 安裝後顯示的完整名稱
+      short_name: '萬能行事曆', // 桌面圖示下方的簡短名稱
+      description: '結合行事曆, 記帳, 備忘, 用藥提醒',
+      theme_color: '#ffffff', // 視窗頂部標題列顏色
+      background_color: '#ffffff', // 啟動畫面背景色
+      display: 'standalone', // 隱藏瀏覽器網址列，呈現獨立桌面視窗
+      scope: '/calendar/', // 必須與 baseURL 一致
+      start_url: '/calendar/', // 點擊桌面圖示開啟的起始網址
+      icons: [
+        {
+          src: 'pwa-192x192.png',
+          sizes: '192x192',
+          type: 'image/png'
+        },
+        {
+          src: 'pwa-512x512.png',
+          sizes: '512x512',
+          type: 'image/png'
+        }
+      ]
+    },
+    workbox: {
+      // 離線快取設定，確保重新整理或離線時能正常運作
+      navigateFallback: '/calendar/'
     }
   }
 })

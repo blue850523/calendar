@@ -15,6 +15,7 @@
     "@pinia/nuxt": "1.0.3",
     "@tailwindcss/vite": "^4.3.5",
     "@vee-validate/zod": "^4.15.1",
+    "@vite-pwa/nuxt": "2.0.5",
     "ant-design-vue": "~4.2.6",
     "big.js": "^7.0.1",
     "dayjs": "^1.11.23",
