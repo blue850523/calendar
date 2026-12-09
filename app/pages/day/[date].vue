@@ -55,7 +55,7 @@ onUnmounted(() => {
     <!-- 偵測滾動狀態用 -->
     <div ref="sentinelRef" class="h-px w-full -mb-px pointer-events-none" aria-hidden="true" />
 
-    <div class="sticky top-0 flex justify-between w-full px-1.5 md:px-4 py-2 bg-slate-100" :class="isSticky ? 'shadow-[0px_4px_12px_-2px_rgba(0,0,0,0.2)]' : ''">
+    <div class="sticky top-0 flex justify-between w-full px-1.5 md:px-4 py-2 bg-slate-100 z-1" :class="isSticky ? 'shadow-[0px_4px_12px_-2px_rgba(0,0,0,0.2)]' : ''">
       <div>
         <div class="text-2xl font-semibold">{{ date }}</div>
         <div class="flex items-center mt-1 text-sm text-neutral-400">

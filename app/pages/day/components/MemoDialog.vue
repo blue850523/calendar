@@ -62,7 +62,7 @@ watch(open, (isOpen) => {
       <FormField label="備忘" :error="errors.content">
         <textarea
           v-model="content"
-          class="form-field"
+          class="form-field h-auto"
           rows="4"
           maxlength="1000"
         />
