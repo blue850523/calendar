@@ -89,9 +89,15 @@ export default defineNuxtConfig({
     }
   },
   icon: {
+    // 建議加上 provider: 'none'，徹底禁止執行時連網抓圖示，強制全走本地打包
+    provider: 'none',
     // 將程式碼中掃描到的圖示打包進本地 bundle，離線也能顯示
     clientBundle: {
-      scan: true,
+      // scan: true,
+      scan: {
+        // 注意：自訂 globInclude 會覆蓋預設值，務必保留原本的 vue 等副檔名
+        globInclude: ['**/*.{vue,jsx,tsx,md,mdc,mdx,yml,yaml,ts,js}'],
+      },
     },
   },
 })
