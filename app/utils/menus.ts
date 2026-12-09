@@ -12,7 +12,7 @@ export const menus: MenuItem[] = [
     id: 0,
     name: '行事曆',
     to: '/',
-    icon: 'radix-icons:calendar'
+    icon: 'lucide:calendar'
   },
   {
     id: 1,
@@ -30,6 +30,6 @@ export const menus: MenuItem[] = [
     id: 3,
     name: '設定',
     to: '/setting',
-    icon: 'radix-icons:gear'
+    icon: 'lucide:settings'
   },
 ]

@@ -23,7 +23,9 @@ export default defineNuxtConfig({
         '@internationalized/date',
         '@vee-validate/zod',
         'ant-design-vue',
-        'dayjs',
+        'ant-design-vue/es',
+        'big.js',
+        'dayjs', // CJS
         'dexie',
         'reka-ui',
         'vee-validate',
@@ -43,6 +45,8 @@ export default defineNuxtConfig({
   // 設定 SPA 模式
   ssr: false,
   app: {
+    // 對應你的 GitHub Repository 名稱，前後都要有斜線
+    baseURL: '/calendar/',
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       meta: [
