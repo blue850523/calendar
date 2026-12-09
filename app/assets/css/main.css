@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* 能手動切換dark模式 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 按鈕預設加回手掌 */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .button {
+    @apply
+      flex items-center justify-center h-8 px-3 py-2 w-auto rounded-md text-sm text-blue-900 bg-blue-200 hover:bg-blue-100 whitespace-nowrap transition-all duration-100 ease-linear;
+    &.button-danger {
+      @apply 
+        text-red-900 bg-red-200  hover:bg-red-100
+    }
+    &.button-success {
+      @apply 
+        text-green-900 bg-green-200  hover:bg-green-100
+    }
+  }
+  .button-plain {
+    @apply
+      flex items-center justify-center h-8 px-3 py-2 w-auto rounded-md text-sm text-blue-900 bg-white hover:bg-blue-100 outline outline-blue-200 whitespace-nowrap transition-all duration-100 ease-linear;
+    &.button-danger {
+      @apply 
+        text-red-900 hover:bg-red-100 outline-red-200
+    }
+    &.button-success {
+      @apply 
+        text-green-900 hover:bg-green-100 outline-green-200
+    }
+  }
+  .button-md {
+    @apply
+      h-10 px-4 py-3 text-base;
+  }
+  .form-field {
+    @apply
+      h-10 min-h-10 w-full rounded-xl border border-section-border px-2 text-base focus:outline-sky-600;
+  }
+  /* 專門修正 iOS Safari 上的 time 與 date 原生外觀對寬度與高度的限制  */
+  input[type="time"].form-field,
+  input[type="date"].form-field {
+    @apply inline-flex items-center leading-normal appearance-none;
+  }
+}
+
+@theme {
+  --color-section-bg: #ffffff;
+  --color-section-bg-2: #f8f9fa;
+  --color-section-border: var(--color-slate-200);
+  
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+}
+
+.dark {
+  --color-section-bg: #24253a;
+  --color-section-bg-2: #1e1f2e;
+  --color-section-border: #3b3d57;
+}
+
+body {
+  background-color: var(--color-slate-100);
+  color: var(--color-neutral-600);
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: all 0.2s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateX(30px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+@supports (scrollbar-width: thin) {
+  main {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.4) transparent;
+  }
+}
+
+/* 針對 Webkit 瀏覽器 (Chrome / Edge / Safari) 客製化極細滾動條 */
+main::-webkit-scrollbar {
+  width: 6px;
+}
+
+main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+main::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.4);
+  border-radius: 9999px;
+}
+
+main::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(156, 163, 175, 0.7);
+}

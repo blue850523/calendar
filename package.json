@@ -1,0 +1,35 @@
+{
+  "name": "calendar",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@iconify/vue": "^5.0.5",
+    "@internationalized/date": "^3.12.4",
+    "@pinia/nuxt": "1.0.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vee-validate/zod": "^4.15.1",
+    "ant-design-vue": "~4.2.6",
+    "big.js": "^7.0.1",
+    "dayjs": "^1.11.23",
+    "dexie": "^4.4.7",
+    "nuxt": "^4.6.4",
+    "pinia": "^4.1.0",
+    "reka-ui": "^2.11.0",
+    "tailwindcss": "^4.3.5",
+    "vee-validate": "^4.15.1",
+    "vue": "^3.5.45",
+    "vue-router": "^5.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/big.js": "^7.0.0",
+    "unplugin-vue-components": "^32.1.0"
+  }
+}
