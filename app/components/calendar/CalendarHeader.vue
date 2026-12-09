@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Icon } from '@iconify/vue'
 const props = defineProps<{
   year: number
   month: number // 0-11
@@ -22,7 +21,7 @@ const emit = defineEmits<{
         @click="emit('changeMonth', -1)"
       >
         <Icon
-          icon="radix-icons:chevron-left"
+          name="lucide:chevron-left"
           class="w-4 h-4"
         />
       </button>
@@ -33,7 +32,7 @@ const emit = defineEmits<{
         @click="emit('changeMonth', 1)"
       >
         <Icon
-          icon="radix-icons:chevron-right"
+          name="lucide:chevron-right"
           class="w-4 h-4"
         />
       </button>

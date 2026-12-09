@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Icon } from '@iconify/vue'
 import MemoDialog from './MemoDialog.vue'
 import ConfirmDialog from '~/components/ui/dialog/ConfirmDialog.vue'
 
@@ -51,7 +50,7 @@ const removeMemo = async () => {
         <a-dropdown :trigger="['click']">
           <button class="button button-plain">
             <Icon
-              icon="radix-icons:dots-horizontal"
+              name="lucide:ellipsis"
               class="w-4 h-4"
             />
           </button>

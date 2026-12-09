@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Icon } from '@iconify/vue'
 import {
   DialogRoot,
   DialogTrigger,
@@ -38,7 +37,7 @@ defineProps<{ title: string; description?: string }>()
           class="text-grass11 hover:bg-sky-100 absolute top-2.5 right-2.5 inline-flex h-6.25 w-6.25 appearance-none items-center justify-center rounded-full focus:shadow-[0_0_0_2px] focus:outline-none"
           aria-label="Close"
         >
-          <Icon icon="lucide:x" />
+          <Icon name="lucide:x" />
         </DialogClose>
       </DialogContent>
     </DialogPortal>

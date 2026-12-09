@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { Icon } from '@iconify/vue'
-import BookkeepingRecordDialog from './BookkeepingRecordDialog.vue';
+import BookkeepingRecordDialog from './BookkeepingRecordDialog.vue'
 import ConfirmDialog from '~/components/ui/dialog/ConfirmDialog.vue'
 
 const props = defineProps<{ date: string }>()
@@ -61,7 +60,7 @@ const removeBookkeepingRecord = async () => {
         <a-dropdown :trigger="['click']">
           <button class="button button-plain">
             <Icon
-              icon="radix-icons:dots-horizontal"
+              name="lucide:ellipsis"
               class="w-4 h-4"
             />
           </button>

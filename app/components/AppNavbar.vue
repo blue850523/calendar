@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Icon } from '@iconify/vue'
 import { menus } from '~/utils/menus'
 </script>
 
@@ -13,7 +12,7 @@ import { menus } from '~/utils/menus'
         class="flex-1 flex flex-col items-center justify-center px-1 rounded-xl"
         exact-active-class="!text-blue-800 font-semibold"
       >
-        <Icon v-if="it.icon" :icon="it.icon" class="text-base" />
+        <Icon v-if="it.icon" :name="it.icon" class="text-base" />
         <span class="text-xs">{{ it.name }}</span>
       </NuxtLink>
     </nav>

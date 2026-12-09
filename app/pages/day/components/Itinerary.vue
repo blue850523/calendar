@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Icon } from '@iconify/vue'
 import ItineraryDialog from './ItineraryDialog.vue'
 import ConfirmDialog from '~/components/ui/dialog/ConfirmDialog.vue'
 
@@ -56,7 +55,7 @@ const removeItinerary = async () => {
         <a-dropdown :trigger="['click']">
           <button class="button button-plain">
             <Icon
-              icon="radix-icons:dots-horizontal"
+              name="lucide:ellipsis"
               class="w-4 h-4"
             />
           </button>

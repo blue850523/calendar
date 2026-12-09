@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Icon } from '@iconify/vue'
 import {
   DatePickerArrow,
   DatePickerCalendar,
@@ -72,7 +71,7 @@ const props = withDefaults(defineProps<{
 
         <DatePickerTrigger class="focus:shadow-[0_0_0_2px] rounded p-1 focus:shadow-black">
           <Icon
-            icon="radix-icons:calendar"
+            name="lucide:calendar"
             class="text-base"
           />
         </DatePickerTrigger>
@@ -92,7 +91,7 @@ const props = withDefaults(defineProps<{
               class="inline-flex items-center cursor-pointer text-black justify-center rounded-md bg-transparent w-7 h-7 hover:bg-stone-50 active:scale-98 active:transition-all focus:shadow-[0_0_0_2px] focus:shadow-black"
             >
               <Icon
-                icon="radix-icons:chevron-left"
+                name="lucide:chevron-left"
                 class="w-4 h-4"
               />
             </DatePickerPrev>
@@ -102,7 +101,7 @@ const props = withDefaults(defineProps<{
               class="inline-flex items-center cursor-pointer text-black justify-center rounded-md bg-transparent w-7 h-7 hover:bg-stone-50 active:scale-98 active:transition-all focus:shadow-[0_0_0_2px] focus:shadow-black"
             >
               <Icon
-                icon="radix-icons:chevron-right"
+                name="lucide:chevron-right"
                 class="w-4 h-4"
               />
             </DatePickerNext>

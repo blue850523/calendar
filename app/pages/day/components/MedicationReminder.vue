@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Icon } from '@iconify/vue'
 import { getMedicationTimeName } from '~/constants/medication'
 
 const props = defineProps<{ date: string }>()
@@ -35,7 +34,7 @@ const alreadyTakenMedicationLength = computed(() => dailyMedication.value.filter
           :class="it.taken ? 'bg-emerald-100/50 text-emerald-800' : 'bg-amber-100/50 text-amber-800'"
           @click="toggleTaken(it)"
         >
-          <Icon v-if="it.taken" icon="lucide:check" />
+          <Icon v-if="it.taken" name="lucide:check" />
           {{ it.taken ? '已服用' : '待服用' }}
         </button>
       </div>

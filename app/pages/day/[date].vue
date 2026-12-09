@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Icon } from '@iconify/vue'
 import dayjs from 'dayjs'
 import TodayExpensesIncome from './components/TodayExpensesIncome.vue'
 import Itinerary from './components/Itinerary.vue'
@@ -72,7 +71,7 @@ onUnmounted(() => {
           @click="goToOffset(-1)"
         >
           <Icon
-            icon="radix-icons:chevron-left"
+            name="lucide:chevron-left"
             class="w-4 h-4"
           />
         </button>
@@ -83,7 +82,7 @@ onUnmounted(() => {
           @click="goToOffset(1)"
         >
           <Icon
-            icon="radix-icons:chevron-right"
+            name="lucide:chevron-right"
             class="w-4 h-4"
           />
         </button>

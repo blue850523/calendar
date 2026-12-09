@@ -2,7 +2,6 @@
 import { useForm } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/zod'
 import * as z from "zod"
-import { Icon } from '@iconify/vue'
 import ConfirmDialog from '~/components/ui/dialog/ConfirmDialog.vue'
 
 const emit = defineEmits<{ 
@@ -78,14 +77,14 @@ const addType = async () => {
         type="button" 
         @click="isShowInput = true"
       >
-        <Icon icon="lucide:plus" />
+        <Icon name="lucide:plus" />
       </button>
       <button 
         class="w-6 h-6 flex items-center justify-center text-sm text-blue-900 bg-white hover:bg-blue-100 outline outline-blue-100 cursor-pointer rounded-full" 
         type="button" 
         @click="isRemoveMode = true"
       >
-        <Icon icon="lucide:minus" />
+        <Icon name="lucide:minus" />
       </button>
     </div>
 
@@ -95,7 +94,7 @@ const addType = async () => {
       type="button" 
       @click="isRemoveMode = false"
     >
-      <Icon icon="lucide:check" />
+      <Icon name="lucide:check" />
     </button>
 
     <div v-show="isShowInput" class="flex gap-1.5">
@@ -112,14 +111,14 @@ const addType = async () => {
         type="button" 
         @click="addType"
       >
-        <Icon icon="lucide:check" />
+        <Icon name="lucide:check" />
       </button>
       <button 
         class="w-6 h-6 flex items-center justify-center text-sm text-blue-900 bg-white hover:bg-blue-100 outline outline-blue-100 cursor-pointer rounded-full" 
         type="button" 
         @click="isShowInput = false; resetForm()"
       >
-        <Icon icon="lucide:x" />
+        <Icon name="lucide:x" />
       </button>
     </div>
 

@@ -4,7 +4,7 @@ import Components from 'unplugin-vue-components/vite'
 import { AntDesignVueResolver } from 'unplugin-vue-components/resolvers'
 
 export default defineNuxtConfig({
-  modules: ['@pinia/nuxt', '@vite-pwa/nuxt'],
+  modules: ['@pinia/nuxt', '@vite-pwa/nuxt', '@nuxt/icon/module'],
   css: ['~/assets/css/main.css'],
   vite: {
     plugins: [
@@ -46,11 +46,16 @@ export default defineNuxtConfig({
     baseURL: '/calendar/',
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
+      title: '萬能行事曆',
       meta: [
         {
           name: 'viewport',
           content: 'width=device-width, initial-scale=1, viewport-fit=cover',
         }
+      ],
+      link: [
+        { rel: 'icon', type: 'image/png', href: '/calendar/pwa-192x192.png?v=2' },
+        { rel: 'apple-touch-icon', href: '/calendar/pwa-192x192.png?v=2' }
       ]
     }
   },
@@ -78,9 +83,15 @@ export default defineNuxtConfig({
         }
       ]
     },
-    workbox: {
+    generateSW: {
       // 離線快取設定，確保重新整理或離線時能正常運作
       navigateFallback: '/calendar/'
     }
-  }
+  },
+  icon: {
+    // 將程式碼中掃描到的圖示打包進本地 bundle，離線也能顯示
+    clientBundle: {
+      scan: true,
+    },
+  },
 })
