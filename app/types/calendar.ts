@@ -103,3 +103,12 @@ export interface MedicationLog {
 export interface DailyMedication extends MedicationPlan { 
   taken: boolean 
 }
+
+/** 當日統計 */
+export interface DaySummary {
+  itineraries: Itinerary[]
+  bookkeepingRecords: BookkeepingRecord[]
+}
+
+/** 顯示模式 */
+export type showMode = 'itinerary' | 'bookkeeping'

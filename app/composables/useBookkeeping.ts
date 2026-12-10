@@ -9,7 +9,7 @@ export function useBookkeeping(date: MaybeRefOrGetter<string>) {
     const d = toValue(date)
     loading.value = true
     try {
-      const result = await db.bookkeepingRecords.where('date').equals(d).toArray()
+      const result = await db.bookkeepingRecords.where('date').equals(d).sortBy('time')
       // 避免舊請求蓋掉新資料
       if (d === toValue(date)) bookkeepingRecords.value = result
     } finally {

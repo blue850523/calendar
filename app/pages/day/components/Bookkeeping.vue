@@ -39,21 +39,21 @@ const removeBookkeepingRecord = async () => {
   <section class="flex flex-col p-4 bg-section-bg border border-section-border rounded-xl">
     <div class="flex-1 flex items-center justify-center">
       <div class="flex-1">
-        <span class="text-md font-semibold">💳 記帳</span>
+        <span class="text-base font-semibold">💳 記帳</span>
         <span class="ml-1 text-xs text-neutral-400">{{ bookkeepingRecords.length }}</span>
       </div>
       <button type="button" class="button" @click="addBookkeepingRecord">新增</button>
     </div>
     <div class="mt-4 flex flex-col rounded-xl">
       <div v-for="(it, index) in bookkeepingRecords" :key="it.id" class="flex items-center justify-between gap-2 p-2">
-        <div class="flex items-center justify-center h-10 w-10 mr-4 text-2xl rounded-xl bg-section-bg-2">
+        <div class="shrink-0 flex items-center justify-center h-10 w-10 mr-4 text-2xl rounded-xl bg-section-bg-2">
           {{ it.icon }}
         </div>
-        <div class="grow space-y-1">
+        <div class="grow min-w-0 space-y-1">
           <p class="text-sm font-semibold">{{ it.name }}</p>
           <p class="text-xs text-neutral-400">{{ it.time }}</p>
         </div>
-        <div class="text-sm font-semibold">
+        <div class="shrink-0 text-sm font-semibold">
           {{ it.type === 'expense' ? '-' : ''}}$ 
           {{ it.amount }}
         </div>

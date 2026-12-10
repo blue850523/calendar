@@ -39,7 +39,7 @@ const removeMemo = async () => {
   <section class="flex flex-col p-4 bg-section-bg border border-section-border rounded-xl">
     <div class="flex-1 flex items-center justify-center">
       <div class="flex-1">
-        <span class="text-md font-semibold">📝 備忘</span>
+        <span class="text-base font-semibold">📝 備忘</span>
         <span class="ml-1 text-xs text-neutral-400">{{ memos.length }}</span>
       </div>
       <button type="button" class="button" @click="addMemo">新增</button>

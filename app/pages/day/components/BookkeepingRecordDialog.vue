@@ -116,11 +116,11 @@ watch(open, (isOpen) => {
       </FormField>
       <FormField label="" :error="errors.type">
         <div class="flex items-center gap-10">
-          <label class="text-md font-medium cursor-pointer">
+          <label class="text-base font-medium cursor-pointer">
             <input v-model="type" type="radio" name="type" value="expense">
             支出
           </label>
-          <label class="text-md font-medium cursor-pointer">
+          <label class="text-base font-medium cursor-pointer">
             <input v-model="type" type="radio" name="type" value="income">
             收入
           </label>

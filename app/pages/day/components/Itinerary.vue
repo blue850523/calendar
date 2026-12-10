@@ -39,18 +39,21 @@ const removeItinerary = async () => {
   <section class="flex flex-col p-4 bg-section-bg border border-section-border rounded-xl">
     <div class="flex-1 flex items-center justify-center">
       <div class="flex-1">
-        <span class="text-md font-semibold">🗓️ 行程</span>
+        <span class="text-base font-semibold">🗓️ 行程</span>
         <span class="ml-1 text-xs text-neutral-400">{{ itineraries.length }}</span>
       </div>
       <button type="button" class="button" @click="addItinerary">新增</button>
     </div>
     <div class="mt-4 flex flex-col rounded-xl">
       <div v-for="(it, index) in itineraries" :key="it.id" class="flex items-start justify-center gap-2 p-2" :class="{ 'border-t border-slate-200': index > 0 }">
-        <div class="mt-2.5 mr-4 w-10 text-xs text-neutral-400">{{ it.time }}</div>
-        <div class="w-0.75 h-full mr-1 bg-blue-300 rounded-sm" />
+        <div class="shrink-0 w-10 mt-2.5 mr-4 text-xs text-neutral-400">{{ it.time }}</div>
+        <div class="shrink-0 w-0.75 h-full mr-1 bg-blue-300 rounded-sm" />
         <div class="grow space-y-1">
           <p class="text-sm font-semibold">{{ it.title }}</p>
           <p class="text-xs text-neutral-400">{{ it.location ?? '' }}</p>
+        </div>
+        <div class="shrink-0 flex items-center mt-1 px-2 py-1 text-xs rounded-full text-blue-800 bg-blue-100">
+          {{ it.type }}
         </div>
         <a-dropdown :trigger="['click']">
           <button class="button button-plain">

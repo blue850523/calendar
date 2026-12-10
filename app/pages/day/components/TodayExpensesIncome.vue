@@ -29,12 +29,12 @@ const todaySummary = computed(() => {
   <section class="flex items-center justify-center p-4 bg-section-bg border border-section-border rounded-xl">
     <div class="grow text-center">
       <div class="text-xs text-neutral-400">今日支出</div>
-      <div class="text-md font-semibold">＄ {{ todaySummary.expense }}</div>
+      <div class="text-base font-semibold">＄ {{ todaySummary.expense }}</div>
     </div>
     <div class="w-px h-full border border-section-border" />
     <div class="grow text-center">
       <div class="text-xs text-neutral-400">今日收入</div>
-      <div class="text-md font-semibold text-green-600">+＄ {{ todaySummary.income }}</div>
+      <div class="text-base font-semibold text-green-600">+＄ {{ todaySummary.income }}</div>
     </div>
     <div class="grow-0 hidden md:flex text-xs text-neutral-400">
       {{ bookkeepingRecords.length }}筆記帳

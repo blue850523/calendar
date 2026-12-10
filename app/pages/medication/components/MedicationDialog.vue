@@ -141,7 +141,7 @@ watch(open, (isOpen) => {
       </div>
       <div>
         <input v-model="isDailyMedication" type="checkbox" id="isDailyMedication" name="isDailyMedication"  />
-        <label class="ml-2 text-md font-medium" for="isDailyMedication">每日用藥</label>
+        <label class="ml-2 text-base font-medium" for="isDailyMedication">每日用藥</label>
       </div>
       <div class="grid grid-cols-2 gap-4">
         <FormField label="開始時間" :error="errors.startDate">

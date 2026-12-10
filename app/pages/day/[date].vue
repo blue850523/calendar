@@ -66,7 +66,7 @@ onUnmounted(() => {
       <div class="flex gap-2">
         <button 
           type="button"
-          class="flex items-center justify-center h-8 w-8 bg-section-bg border border-section-border rounded-md" 
+          class="flex items-center justify-center h-10 w-10 bg-section-bg border border-section-border rounded-md" 
           aria-label="前一天"
           @click="goToOffset(-1)"
         >
@@ -77,7 +77,7 @@ onUnmounted(() => {
         </button>
         <button
           type="button"
-          class="flex items-center justify-center h-8 w-8 bg-section-bg border border-section-border rounded-md" 
+          class="flex items-center justify-center h-10 w-10 bg-section-bg border border-section-border rounded-md" 
           aria-label="後一天"
           @click="goToOffset(1)"
         >
