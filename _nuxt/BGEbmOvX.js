@@ -1,0 +1,1 @@
+import{c as e}from"#entry";import{t}from"./Te875Apy.js";import{S as n,pt as r}from"./B82CiOnf.js";var i=n({setup(){if(t){let n=r({link:[]});e(n);let{webManifest:i}=t;if(i){let{href:e,useCredentials:t}=i;t?n.value.link.push({rel:`manifest`,href:e,crossorigin:`use-credentials`}):n.value.link.push({rel:`manifest`,href:e})}}return()=>null}});export{i as default};

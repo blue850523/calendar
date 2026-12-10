@@ -1,0 +1,1 @@
+import{V as e,f as t,h as n,y as r}from"./B82CiOnf.js";import{t as i}from"#entry";var a={},o={class:`flex-1 flex flex-col px-2 pt-2 pb-18 md:p-4 overflow-y-auto scrollbar-gutter-stable`};function s(i,a){return e(),n(`div`,o,[...a[0]||=[r(` 設置頁 `,-1),t(`br`,null,null,-1),r(` 這邊還沒有東西... `,-1)]])}var c=i(a,[[`render`,s]]);export{c as default};

@@ -1,0 +1,1 @@
+var e={pwaInDevEnvironment:!1,webManifest:{href:`/calendar/manifest.webmanifest`,useCredentials:!1,linkTag:`<link rel="manifest" href="/calendar/manifest.webmanifest">`}};export{e as t};
