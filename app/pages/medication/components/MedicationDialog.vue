@@ -5,6 +5,7 @@ import * as z from "zod"
 import { today, getLocalTimeZone } from '@internationalized/date'
 import { medicationTimeOptions } from '~/constants/medication'
 import Dialog from '~/components/ui/dialog/Dialog.vue'
+import Select from '~/components/ui/select/Select.vue'
 import DatePicker from '~/components/ui/datePicker/DatePicker.vue'
 
 const props = defineProps<{ 
@@ -127,13 +128,13 @@ watch(open, (isOpen) => {
       </FormField>
       <div class="grid grid-cols-2 gap-4">
         <FormField label="服用時機" :error="errors.medicationTime">
-          <select v-model="medicationTime" class="form-field">
+          <Select v-model="medicationTime" class="form-field">
             <option 
               v-for="it in medicationTimeOptions" 
               :key="`medicationTimeOption${it.value}`"
               :value="it.value"
             >{{ it.name }}</option>
-          </select>
+          </Select>
         </FormField>
         <FormField label="服用時間" :error="errors.time">
           <input v-model="time" class="form-field" type="time" />

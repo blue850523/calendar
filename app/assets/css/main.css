@@ -47,7 +47,7 @@
   /* 專門修正 iOS Safari 上的 time 與 date 原生外觀對寬度與高度的限制  */
   input[type="time"].form-field,
   input[type="date"].form-field {
-    @apply inline-flex items-center leading-normal appearance-none;
+    @apply inline-flex items-center leading-normal appearance-none [&::-webkit-datetime-edit]:flex-1 [&::-webkit-calendar-picker-indicator]:ml-auto;
   }
 }
 
@@ -108,4 +108,18 @@ main::-webkit-scrollbar-thumb {
 
 main::-webkit-scrollbar-thumb:hover {
   background-color: rgba(156, 163, 175, 0.7);
+}
+
+input[type="time"] {
+  position: relative;
+  width: 100%;
+  padding-right: 2.5rem; /* 預留右側空間避免時間文字與時鐘重疊 */
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
 }

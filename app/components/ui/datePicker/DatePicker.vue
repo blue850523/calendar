@@ -46,7 +46,7 @@ const props = withDefaults(defineProps<{
     >
       <DatePickerField
         v-slot="{ segments }"
-        class="min-w-36 flex select-none bg-white items-center rounded-xl border border-section-border text-center justify-between p-2 data-invalid:border-red-500"
+        class="min-w-36 flex select-none bg-white items-center rounded-xl border border-section-border text-center justify-between px-2 py-1 data-invalid:border-red-500"
       >
         <div class="flex items-center">
           <template
