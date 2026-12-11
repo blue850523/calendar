@@ -69,7 +69,7 @@ const props = withDefaults(defineProps<{
           </template>
         </div>
 
-        <DatePickerTrigger class="focus:shadow-[0_0_0_2px] rounded p-1 focus:shadow-black">
+        <DatePickerTrigger class="focus:shadow-[0_0_0_2px] rounded px-1 pt-1.5 pb-0.5 focus:shadow-black">
           <Icon
             name="lucide:calendar"
             class="text-base"

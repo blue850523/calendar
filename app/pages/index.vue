@@ -9,6 +9,10 @@ const mode = ref<showMode>('itinerary')
 
 const { summaries } = useMonthSummary(year, month)
 
+const changeCalendar = ({ year, month }: { year: number; month: number }) => {
+  current.value = new Date(year, month, 1)
+}
+
 const changeMonth = (offsetMonths: number) => {
   current.value = new Date(year.value, month.value + offsetMonths, 1)
 }
@@ -29,6 +33,7 @@ const changeMode = (m: showMode) => {
       :year="year"
       :month="month"
       :mode="mode"
+      @change-calendar="changeCalendar"
       @change-month="changeMonth"
       @change-mode="changeMode"
     />

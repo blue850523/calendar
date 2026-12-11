@@ -6,9 +6,30 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{ 
+  changeCalendar: [payload: { year: number; month: number }]
   changeMonth : [number] 
   changeMode: [showMode]
 }>()
+
+const selectedYear = computed({
+  get: () => props.year,
+  set: (newYear: number) => {
+    emit('changeCalendar', { year: newYear, month: props.month })
+  }
+})
+const selectedMonth = computed({
+  get: () => props.month,
+  set: (newMonth: number) => {
+    emit('changeCalendar', { year: props.year, month: newMonth })
+  }
+})
+
+const startYear = 2026
+const endYear = 2036
+const yearOptions = Array.from(
+  { length: endYear - startYear + 1 },
+  (_, index) => startYear + index
+)
 
 const showIcon = (): string => {
   return {
@@ -20,8 +41,28 @@ const showIcon = (): string => {
 
 <template>
   <div class="grid grid-cols-3 items-center h-10">
-    <div class="text-base">{{ props.year }}</div>
-    <div class="text-4xl text-center leading-none">{{ props.month + 1 }}</div>
+    <div class="relative h-full flex items-center">
+      <span class="text-base">{{ year }}</span>
+      <select
+        v-model="selectedYear"
+        class="absolute inset-0 w-16 h-full opacity-0 cursor-pointer"
+      >
+        <option v-for="y in yearOptions" :key="y" :value="y">
+          {{ y }}
+        </option>
+      </select>
+    </div>
+    <div class="relative h-full flex items-center justify-center leading-none">
+      <span class="text-4xl">{{ month + 1 }}</span>
+      <select
+        v-model="selectedMonth"
+        class="absolute left-1/2 -translate-x-1/2 inset-0 w-20 h-full opacity-0 cursor-pointer"
+      >
+        <option v-for="m in 12" :key="m" :value="m - 1">
+          {{ m }}月
+        </option>
+      </select>
+    </div>
     <div class="flex justify-end gap-2">
       <button 
         type="button"

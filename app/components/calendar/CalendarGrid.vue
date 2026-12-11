@@ -84,7 +84,7 @@ const dayData = computed(() => {
             <div 
               v-for="it2 in dayData.get(toDateString(it.date))?.summary.itineraries" 
               :key="`itinerary_${it2.id}`"
-              class="shrink-0 px-1 py-px text-tiny text-blue-900 bg-blue-500/10 rounded-full truncate"
+              class="shrink-0 px-0.5 py-px text-tiny text-blue-900 bg-blue-500/10 rounded-full truncate"
             >
               {{ it2.title }}
             </div>
