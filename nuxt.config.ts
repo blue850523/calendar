@@ -51,11 +51,11 @@ export default defineNuxtConfig({
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       title: '萬能行事曆',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         { name: 'theme-color', content: '#f9f3f4' },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },
-        { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
       ],
       link: [
         { rel: 'icon', type: 'image/png', href: '/calendar/pwa-192x192.png?v=2' },
@@ -90,7 +90,10 @@ export default defineNuxtConfig({
     generateSW: {
       // 離線快取設定，確保重新整理或離線時能正常運作
       navigateFallback: '/calendar/'
-    }
+    },
+    devOptions: {
+      enabled: true // 讓 npm run dev 也能產生 PWA 相關標籤
+    },
   },
   icon: {
     // 建議加上 provider: 'none'，徹底禁止執行時連網抓圖示，強制全走本地打包
