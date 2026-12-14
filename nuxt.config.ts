@@ -52,10 +52,10 @@ export default defineNuxtConfig({
     head: {
       title: '萬能行事曆',
       meta: [
-        {
-          name: 'viewport',
-          content: 'width=device-width, initial-scale=1, viewport-fit=cover',
-        }
+        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+        { name: 'theme-color', content: '#f9f3f4' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
       ],
       link: [
         { rel: 'icon', type: 'image/png', href: '/calendar/pwa-192x192.png?v=2' },
@@ -69,8 +69,8 @@ export default defineNuxtConfig({
       name: '萬能行事曆', // 安裝後顯示的完整名稱
       short_name: '萬能行事曆', // 桌面圖示下方的簡短名稱
       description: '結合行事曆, 記帳, 備忘, 用藥提醒',
-      theme_color: '#ffffff', // 視窗頂部標題列顏色
-      background_color: '#ffffff', // 啟動畫面背景色
+      theme_color: '#f9f3f4', // 視窗頂部標題列顏色
+      background_color: '#f9f3f4', // 啟動畫面背景色
       display: 'standalone', // 隱藏瀏覽器網址列，呈現獨立桌面視窗
       scope: '/calendar/', // 必須與 baseURL 一致
       start_url: '/calendar/', // 點擊桌面圖示開啟的起始網址
