@@ -1,0 +1,1 @@
+import{S as e,V as t,h as n,pt as r}from"./B82CiOnf.js";var i=e({__name:`index`,setup(e){return r(123),(e,r)=>(t(),n(`div`,null,` 搜尋頁 `))}});export{i as default};
