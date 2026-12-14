@@ -30,7 +30,7 @@ defineProps<{ title: string; description?: string }>()
         <DialogDescription :class="description ? 'mt-1 text-sm text-neutral-400' : 'sr-only'">
           {{ description || title }}
         </DialogDescription>
-        <div class="mt-4">
+        <div class="mt-2">
           <slot :close="() => (open = false)" />
         </div>
         <DialogClose

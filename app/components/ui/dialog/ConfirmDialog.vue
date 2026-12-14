@@ -24,7 +24,9 @@ watch(open, (v) => {
       <slot name="trigger" />
     </template>
 
-    <div class="flex justify-end gap-2">
+    <slot name="content" />
+
+    <div class="flex justify-end gap-2 mt-2">
       <button 
         type="button" 
         class="button-plain button-md"

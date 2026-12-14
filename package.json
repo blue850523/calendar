@@ -21,6 +21,7 @@
     "big.js": "^7.0.1",
     "dayjs": "^1.11.23",
     "dexie": "^4.4.7",
+    "dexie-export-import": "^4.4.2",
     "nuxt": "^4.6.4",
     "pinia": "^4.1.0",
     "reka-ui": "^2.11.0",

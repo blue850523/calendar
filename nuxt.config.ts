@@ -27,10 +27,14 @@ export default defineNuxtConfig({
         'big.js',
         'dayjs', // CJS
         'dexie',
+        'dexie-export-import',
         'reka-ui',
         'vee-validate',
         'zod',
       ],
+    },
+    server: {
+      allowedHosts: ['.trycloudflare.com'],
     },
   },
   compatibilityDate: '2025-07-15',
