@@ -3,8 +3,8 @@ export function useMonthSummary(
   year: MaybeRefOrGetter<number>,
   month: MaybeRefOrGetter<number>,
 ) {
-  const summaries = ref(new Map<string, DaySummary>())
   const loading = ref(false)
+  const summaries = shallowRef(new Map<string, DaySummary>())
 
   const getMonthSummary = async () => {
     const y = toValue(year)

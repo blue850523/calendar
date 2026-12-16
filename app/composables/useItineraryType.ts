@@ -1,6 +1,6 @@
 // 放在函式外：所有呼叫共用同一份
-const customItineraryType = ref<ItineraryType[]>([])
 const loading = ref(false)
+const customItineraryType = shallowRef<ItineraryType[]>([])
 
 const DEFAULT_ITINERARY_TYPES = [
   { id: 'personal', name: '個人' },

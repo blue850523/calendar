@@ -1,6 +1,6 @@
 /** 記帳 */
 const loading = ref(false)
-const bookkeepingRecords = ref<BookkeepingRecord[]>([])
+const bookkeepingRecords = shallowRef<BookkeepingRecord[]>([])
 
 export function useBookkeeping(date: MaybeRefOrGetter<string>) {
 

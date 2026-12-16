@@ -1,7 +1,7 @@
 /** 用藥提醒 根據日期取得當日要吃的藥 */
 export function useMedication(date: MaybeRefOrGetter<string>) {
   const loading = ref(false)
-  const dailyMedication = ref<DailyMedication[]>([])
+  const dailyMedication = shallowRef<DailyMedication[]>([])
 
   /** 取得當日要吃的藥 */
   const getDailyMedication = async () => {

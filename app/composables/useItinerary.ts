@@ -1,7 +1,7 @@
 /** 行程 */
 export function useItinerary(date: MaybeRefOrGetter<string>) {
   const loading = ref(false)
-  const itineraries = ref<Itinerary[]>([])
+  const itineraries = shallowRef<Itinerary[]>([])
 
   /** 取得當天行程 */ 
   const getItinerary = async () => {

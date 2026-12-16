@@ -50,7 +50,7 @@ const removeItinerary = async () => {
         <div class="shrink-0 w-0.75 h-full mr-1 bg-blue-300 rounded-sm" />
         <div class="grow space-y-1">
           <p class="text-sm font-semibold">{{ it.title }}</p>
-          <p class="text-xs text-neutral-400">{{ it.location ?? '' }}</p>
+          <p class="h-4 text-xs text-neutral-400">{{ it.location ?? '' }}</p>
         </div>
         <div class="shrink-0 flex items-center mt-1 px-2 py-1 text-xs rounded-full text-blue-800 bg-blue-100">
           {{ it.type }}

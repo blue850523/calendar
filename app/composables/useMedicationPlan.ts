@@ -1,7 +1,7 @@
 /** 用藥管理 */
 export function useMedicationPlan() {
   const loading = ref(false)
-  const medicationPlan = ref<MedicationPlan[]>([])
+  const medicationPlan = shallowRef<MedicationPlan[]>([])
 
   /** 取得用藥計劃 */
   const getMedicationPlan = async () => {

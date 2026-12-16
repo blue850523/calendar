@@ -1,7 +1,7 @@
 /** 備忘 */
 export function useMemo(date: MaybeRefOrGetter<string>) {
   const loading = ref(false)
-  const memos = ref<Memo[]>([])
+  const memos = shallowRef<Memo[]>([])
 
   /** 取得當天備忘 */
   const getMemo = async () => {
