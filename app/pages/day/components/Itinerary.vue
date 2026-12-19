@@ -4,6 +4,7 @@ import ConfirmDialog from '~/components/ui/dialog/ConfirmDialog.vue'
 
 const props = defineProps<{ date: string }>()
 
+const toast = useToast()
 const { itineraries, add, update, remove  } = useItinerary(() => props.date)
 
 const dialogOpen = ref(false)
@@ -18,8 +19,13 @@ const editItinerary = (itinerary: Itinerary) => {
   dialogOpen.value = true
 }
 const onSubmit = async (itinerary: ItineraryForm) => {
-  if (editData.value) await update(editData.value.id, itinerary)
-  else await add(itinerary)
+  if (editData.value) {
+    await update(editData.value.id, itinerary)
+    toast.success('編輯成功')
+  } else {
+    await add(itinerary)
+    toast.success('新增成功')
+  }
 }
 
 const removeId = ref<number | null>(null)
@@ -32,6 +38,7 @@ const removeItinerary = async () => {
   if (removeId.value === null) return
   await remove(removeId.value)
   removeId.value = null
+  toast.success('刪除成功')
 }
 </script>
 

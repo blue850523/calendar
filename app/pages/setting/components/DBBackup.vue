@@ -1,12 +1,18 @@
 <script setup lang="ts">
 import ConfirmDialog from '~/components/ui/dialog/ConfirmDialog.vue'
 
+const toast = useToast()
 const { exporting, exportAll, importing, validateBackup, importAll } = useDBBackup()
 
 const fileInput = ref<HTMLInputElement>()
 const preview = ref<BackupPreview | null>(null)
 const errorMsg = ref('')
 const confirmOpen = ref(false)
+
+const exportAllDB = async() => {
+  await exportAll()
+  toast.success('匯出成功')
+}
 
 const onFileChange = async (e: Event) => {
   const input = e.target as HTMLInputElement
@@ -21,6 +27,7 @@ const onFileChange = async (e: Event) => {
   } catch (err) {
     preview.value = null
     errorMsg.value = err instanceof Error ? err.message : '匯入失敗'
+    toast.error('匯入失敗')
   }
 }
 
@@ -28,10 +35,12 @@ const confirmImport = async () => {
   if (!preview.value) return
   try {
     await importAll(preview.value.file)
+    setFlash('匯入成功')
     window.location.reload()
   } catch (err) {
     confirmOpen.value = false
     errorMsg.value = err instanceof Error ? `匯入失敗：${err.message}` : '匯入失敗'
+    toast.error('匯入失敗')
   }
 }
 
@@ -55,7 +64,7 @@ const tableNameMap: Record<string, string> = {
           class="button" 
           type="button" 
           :disabled="exporting" 
-          @click="exportAll"
+          @click="exportAllDB"
         >
           {{ exporting ? '匯出中…' : '匯出全部資料' }}
         </button>

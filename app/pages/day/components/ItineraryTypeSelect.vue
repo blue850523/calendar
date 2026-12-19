@@ -8,6 +8,7 @@ const emit = defineEmits<{
   selectType: [string] 
 }>()
 
+const toast = useToast()
 const { allItineraryType, add, remove } = useItineraryType()
 
 const isRemoveMode = ref(false)
@@ -27,6 +28,7 @@ const removeItineraryType = async () => {
   if (removeId.value === null) return 
   await remove(removeId.value)
   removeId.value = null
+  toast.success('刪除成功')
 }
 
 const isShowInput = ref(false)
@@ -52,6 +54,7 @@ const addType = async () => {
     await add(values)
     isShowInput.value = false
     resetForm()
+    toast.success('新增成功')
   }, (err) => { console.log(err) })()
 }
 </script>

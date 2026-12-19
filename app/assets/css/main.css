@@ -85,6 +85,19 @@ body {
   transform: translateX(-30px);
 }
 
+.toast-enter-active,
+.toast-leave-active {
+  transition: all 0.25s ease;
+}
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+.toast-move {
+  transition: transform 0.25s ease;
+}
+
 @supports (scrollbar-width: thin) {
   main {
     scrollbar-width: thin;

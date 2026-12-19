@@ -4,7 +4,7 @@ export function useStorageUsage() {
   const usage = ref(0)
   /** 剩餘容量 */
   const quota = ref(0)
-  /** 持久化儲存狀態, 不一定能申請成功, 各家瀏覽器規則不同, 當未啟用時, 代表空間吃緊時，瀏覽器可能把這個網站的資料整個清掉（Chrome 是 LRU，最久沒用的網站先被清）。quota 再大，也不保證資料會一直留著。 */
+  /** 持久化儲存狀態, 不一定能申請成功, 各家瀏覽器規則不同, 當未啟用時, 代表空間吃緊時，瀏覽器可能把這個網站的資料整個清掉（Chrome 是 LRU，最久沒用的網站先被清）。quota 再大，也不保證資料會一直留著。啟用後，瀏覽器在空間吃緊時不會自動清除你的資料，只有使用者手動清除網站資料才會消失。 */
   const persisted = ref(false)
   const supported = ref(true)
 

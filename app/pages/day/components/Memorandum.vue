@@ -4,6 +4,7 @@ import ConfirmDialog from '~/components/ui/dialog/ConfirmDialog.vue'
 
 const props = defineProps<{ date: string }>()
 
+const toast = useToast()
 const { memos, add, update, remove } = useMemo(() => props.date)
 
 const dialogOpen = ref(false)
@@ -18,8 +19,13 @@ const editMemo = (memo: Memo) => {
   dialogOpen.value = true
 }
 const onSubmit = async (memo: MemoForm) => {
-  if (editData.value) await update(editData.value.id, memo)
-  else await add(memo)
+  if (editData.value) {
+    await update(editData.value.id, memo)
+    toast.success('編輯成功')
+  } else {
+    await add(memo)
+    toast.success('新增成功')
+  }
 }
 
 const removeId = ref<number | null>(null)
@@ -32,6 +38,7 @@ const removeMemo = async () => {
   if (removeId.value === null) return
   await remove(removeId.value)
   removeId.value = null
+  toast.success('刪除成功')
 }
 </script>
 

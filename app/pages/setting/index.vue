@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import DBBackup from './components/DBBackup.vue'
 import Usage from './components/Usage.vue'
-
 </script>
 
 <template>

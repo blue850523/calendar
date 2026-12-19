@@ -3,6 +3,7 @@ import { getMedicationTimeName } from '~/constants/medication.ts'
 import MedicationDialog from './components/MedicationDialog.vue'
 import ConfirmDialog from '~/components/ui/dialog/ConfirmDialog.vue'
 
+const toast = useToast()
 const { medicationPlan, add, update, remove } = useMedicationPlan()
 
 const dialogOpen = ref(false)
@@ -17,8 +18,13 @@ const editMedicationPlan = (medicationPlan: MedicationPlan) => {
   dialogOpen.value = true
 }
 const onSubmit = async (medicationPlan: MedicationPlanForm) => {
-  if (editData.value) await update(editData.value.id, medicationPlan)
-  else await add(medicationPlan)
+  if (editData.value) {
+    await update(editData.value.id, medicationPlan)
+    toast.success('編輯成功')
+  } else {
+    await add(medicationPlan)
+    toast.success('新增成功')
+  }
 }
 
 const removeId = ref<number | null>(null)
@@ -31,6 +37,7 @@ const removeMedicationPlan = async () => {
   if (removeId.value === null) return
   await remove(removeId.value)
   removeId.value = null
+  toast.success('刪除成功')
 }
 </script>
 

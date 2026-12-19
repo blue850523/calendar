@@ -4,6 +4,7 @@ import ConfirmDialog from '~/components/ui/dialog/ConfirmDialog.vue'
 
 const props = defineProps<{ date: string }>()
 
+const toast = useToast()
 const { bookkeepingRecords, add, update, remove } = useBookkeeping(() => props.date)
 
 const dialogOpen = ref(false)
@@ -18,8 +19,13 @@ const editBookkeepingRecord = (bookkeepingRecord: BookkeepingRecord) => {
   dialogOpen.value = true
 }
 const onSubmit = async (bookkeepingRecord: BookkeepingRecordForm) => {
-  if (editData.value) await update(editData.value.id, bookkeepingRecord)
-  else await add(bookkeepingRecord)
+  if (editData.value) {
+    await update(editData.value.id, bookkeepingRecord)
+    toast.success('編輯成功')
+  } else {
+    await add(bookkeepingRecord)
+    toast.success('新增成功')
+  }
 }
 
 const removeId = ref<number | null>(null)
@@ -32,6 +38,7 @@ const removeBookkeepingRecord = async () => {
   if (removeId.value === null) return
   await remove(removeId.value)
   removeId.value = null
+  toast.success('刪除成功')
 }
 </script>
 
