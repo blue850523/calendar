@@ -71,7 +71,7 @@
 body {
   background-color: #f6f6ff;
   color: var(--color-neutral-600);
-  font-family: "Huninn", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  font-family: "Huninn", "PingFang TC", sans-serif;
 }
 
 .page-enter-active,
