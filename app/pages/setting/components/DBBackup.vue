@@ -55,7 +55,7 @@ const tableNameMap: Record<string, string> = {
 </script>
 
 <template>
-  <section class="p-4 bg-section-bg border border-section-border rounded-xl">
+  <section class="p-4 bg-section-bg border-2 border-section-border shadow-section rounded-xl">
     <div class="space-y-2">
       <div class="text-base font-semibold">資料匯出</div>
       <div class="text-sm text-neutral-400">匯入時, 備份中沒有的資料表不會被更動, 其餘資料表將全部清除原有資料並覆蓋</div>

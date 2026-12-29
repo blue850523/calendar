@@ -7,7 +7,7 @@ const open = ref(false)
 </script>
 
 <template>
-  <section class="p-4 bg-section-bg border border-section-border rounded-xl">
+  <section class="p-4 bg-section-bg border-2 border-section-border shadow-section rounded-xl">
     <div class="space-y-2">
       <div class="text-base font-semibold">此網站使用量</div>
       <div class="flex justify-between text-sm">

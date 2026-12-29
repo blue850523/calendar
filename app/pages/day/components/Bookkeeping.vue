@@ -43,7 +43,7 @@ const removeBookkeepingRecord = async () => {
 </script>
 
 <template>
-  <section class="flex flex-col p-4 bg-section-bg border border-section-border rounded-xl">
+  <section class="flex flex-col p-4 bg-section-bg border-2 border-section-border shadow-section rounded-xl">
     <div class="flex-1 flex items-center justify-center">
       <div class="flex-1">
         <span class="text-base font-semibold">💳 記帳</span>

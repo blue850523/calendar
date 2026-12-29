@@ -66,7 +66,7 @@ const dayData = computed(() => {
         class="flex flex-col gap-0.5 border-neutral-200 border-b overflow-hidden"
         :class="{
           'border-r': index % 7 !== 6,
-          'hover:bg-gray-100 hover:shadow-lg cursor-pointer': it.date !== null
+          'hover:shadow-lg cursor-pointer': it.date !== null
         }"
         @click="emit('selectDate', it)"
       >

@@ -43,7 +43,7 @@ const removeMemo = async () => {
 </script>
 
 <template>
-  <section class="flex flex-col p-4 bg-section-bg border border-section-border rounded-xl">
+  <section class="flex flex-col p-4 bg-section-bg border-2 border-section-border shadow-section rounded-xl">
     <div class="flex-1 flex items-center justify-center">
       <div class="flex-1">
         <span class="text-base font-semibold">📝 備忘</span>
@@ -52,7 +52,7 @@ const removeMemo = async () => {
       <button type="button" class="button" @click="addMemo">新增</button>
     </div>
     <div class="mt-4 flex flex-col bg-section-bg-2 rounded-xl">
-      <div v-for="(it, index) in memos" :key="it.id" class="flex items-start justify-between gap-2 p-2" :class="{ 'border-t border-dashed border-neutral-300': index > 0 }">
+      <div v-for="(it, index) in memos" :key="it.id" class="flex items-start justify-between gap-2 p-2" :class="{ 'border-t border-dashed border-section-border': index > 0 }">
         <div class="grow my-1 text-sm text-neutral-500">{{ it.content }}</div>
         <a-dropdown :trigger="['click']">
           <button class="button button-plain">

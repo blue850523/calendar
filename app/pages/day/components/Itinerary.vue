@@ -43,7 +43,7 @@ const removeItinerary = async () => {
 </script>
 
 <template>
-  <section class="flex flex-col p-4 bg-section-bg border border-section-border rounded-xl">
+  <section class="flex flex-col p-4 bg-section-bg border-2 border-section-border shadow-section rounded-xl">
     <div class="flex-1 flex items-center justify-center">
       <div class="flex-1">
         <span class="text-base font-semibold">🗓️ 行程</span>
@@ -52,7 +52,7 @@ const removeItinerary = async () => {
       <button type="button" class="button" @click="addItinerary">新增</button>
     </div>
     <div class="mt-4 flex flex-col rounded-xl">
-      <div v-for="(it, index) in itineraries" :key="it.id" class="flex items-start justify-center gap-2 p-2" :class="{ 'border-t border-slate-200': index > 0 }">
+      <div v-for="(it, index) in itineraries" :key="it.id" class="flex items-start justify-center gap-2 p-2" :class="{ 'border-t border-section-border': index > 0 }">
         <div class="shrink-0 w-10 mt-2.5 mr-4 text-xs text-neutral-400">{{ it.time }}</div>
         <div class="shrink-0 w-0.75 h-full mr-1 bg-blue-300 rounded-sm" />
         <div class="grow space-y-1">

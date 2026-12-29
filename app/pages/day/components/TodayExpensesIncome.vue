@@ -26,7 +26,7 @@ const todaySummary = computed(() => {
 </script>
 
 <template>
-  <section class="flex items-center justify-center p-4 bg-section-bg border border-section-border rounded-xl">
+  <section class="flex items-center justify-center p-4 bg-section-bg border-2 border-section-border shadow-section rounded-xl">
     <div class="grow text-center">
       <div class="text-xs text-neutral-400">今日支出</div>
       <div class="text-base font-semibold">＄ {{ todaySummary.expense }}</div>

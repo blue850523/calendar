@@ -23,7 +23,7 @@ defineProps<{ title: string; description?: string }>()
 
     <DialogPortal>
       <DialogOverlay class="fixed inset-0 z-50 bg-black/40" />
-      <DialogContent class="data-[state=open]:animate-contentShow fixed top-[50%] left-[50%] max-h-[85vh] w-[90vw] max-w-120 p-6.25 translate-x-[-50%] translate-y-[-50%] rounded-md bg-white overflow-auto focus:outline-none z-50">
+      <DialogContent class="data-[state=open]:animate-contentShow fixed top-[50%] left-[50%] max-h-[85vh] w-[90vw] max-w-120 p-6.25 translate-x-[-50%] translate-y-[-50%] border-2 border-section-border rounded-lg bg-white overflow-auto focus:outline-none z-50">
         <DialogTitle class="text-lg font-semibold">
           {{ title }}
         </DialogTitle>

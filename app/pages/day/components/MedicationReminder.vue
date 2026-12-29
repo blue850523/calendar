@@ -9,7 +9,7 @@ const alreadyTakenMedicationLength = computed(() => dailyMedication.value.filter
 </script>
 
 <template>
-  <section class="flex flex-col p-4 bg-section-bg border border-section-border rounded-xl">
+  <section class="flex flex-col p-4 bg-section-bg border-2 border-section-border shadow-section rounded-xl">
     <div class="flex-1 flex items-center justify-center">
       <div class="flex-1">
         <span class="text-base font-semibold">💊 用藥提醒</span>
@@ -31,7 +31,9 @@ const alreadyTakenMedicationLength = computed(() => dailyMedication.value.filter
         <button 
           type="button" 
           class="shrink-0 flex items-center gap-1 px-2 py-1 text-xs font-semibold rounded-full" 
-          :class="it.taken ? 'bg-emerald-100/50 text-emerald-800' : 'bg-amber-100/50 text-amber-800'"
+          :class="it.taken 
+            ? 'bg-emerald-100/50 text-emerald-800 border-2 border-emerald-950 shadow-[2px_2px_var(--color-emerald-950)]' 
+            : 'bg-amber-100/50 text-amber-800 border-2 border-amber-950 shadow-[2px_2px_var(--color-amber-950)]'"
           @click="toggleTaken(it)"
         >
           <Icon v-if="it.taken" name="lucide:check" />

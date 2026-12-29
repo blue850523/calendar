@@ -12,6 +12,7 @@
   "dependencies": {
     "@iconify/vue": "^5.0.5",
     "@internationalized/date": "^3.12.4",
+    "@nuxt/fonts": "1.2.2",
     "@nuxt/icon": "2.6.5",
     "@pinia/nuxt": "1.0.3",
     "@tailwindcss/vite": "^4.3.5",

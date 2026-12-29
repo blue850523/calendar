@@ -66,7 +66,7 @@ const showIcon = (): string => {
     <div class="flex justify-end gap-2">
       <button 
         type="button"
-        class="flex items-center justify-center h-10 w-10 bg-section-bg border border-section-border rounded-md" 
+        class="flex items-center justify-center h-10 w-10 bg-section-bg border-2 border-section-border shadow-section rounded-md" 
         aria-label="切換顯示"
         @click="emit('changeMode', mode === 'itinerary' ? 'bookkeeping' : 'itinerary')"
       >
@@ -74,7 +74,7 @@ const showIcon = (): string => {
       </button>
       <button 
         type="button"
-        class="flex items-center justify-center h-10 w-10 bg-section-bg border border-section-border rounded-md" 
+        class="flex items-center justify-center h-10 w-10 bg-section-bg border-2 border-section-border shadow-section rounded-md" 
         aria-label="上個月"
         @click="emit('changeMonth', -1)"
       >
@@ -85,7 +85,7 @@ const showIcon = (): string => {
       </button>
       <button
         type="button"
-        class="flex items-center justify-center h-10 w-10 bg-section-bg border border-section-border rounded-md" 
+        class="flex items-center justify-center h-10 w-10 bg-section-bg border-2 border-section-border shadow-section rounded-md" 
         aria-label="下個月"
         @click="emit('changeMonth', 1)"
       >

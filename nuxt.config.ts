@@ -4,7 +4,7 @@ import Components from 'unplugin-vue-components/vite'
 import { AntDesignVueResolver } from 'unplugin-vue-components/resolvers'
 
 export default defineNuxtConfig({
-  modules: ['@pinia/nuxt', '@vite-pwa/nuxt', '@nuxt/icon/module'],
+  modules: ['@pinia/nuxt', '@vite-pwa/nuxt', '@nuxt/icon/module', '@nuxt/fonts'],
   css: ['~/assets/css/main.css'],
   vite: {
     plugins: [
@@ -90,8 +90,10 @@ export default defineNuxtConfig({
     },
     generateSW: {
       // 離線快取設定，確保重新整理或離線時能正常運作
-      navigateFallback: '/calendar/'
-    }
+      navigateFallback: '/calendar/',
+      // 告訴 PWA：安裝 Service Worker 時，要預先下載並快取哪些檔案
+      globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}']
+    },
   },
   icon: {
     // 建議加上 provider: 'none'，徹底禁止執行時連網抓圖示，強制全走本地打包

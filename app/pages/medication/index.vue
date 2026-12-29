@@ -43,7 +43,7 @@ const removeMedicationPlan = async () => {
 
 <template>
   <div class="flex-1 flex flex-col px-2 pt-2 pb-18 md:p-4 overflow-y-auto scrollbar-gutter-stable">
-    <div class="flex flex-col p-4 bg-section-bg border border-section-border rounded-xl">
+    <div class="flex flex-col p-4 bg-section-bg border-2 border-section-border shadow-section rounded-xl">
       <div class="flex justify-between">
         <span class="text-lg font-semibold">💉 用藥管理</span>
         <button type="button" class="ml-auto button" @click="addMedicationPlan">新增用藥</button>

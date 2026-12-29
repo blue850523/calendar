@@ -14,26 +14,26 @@
 @layer components {
   .button {
     @apply
-      flex items-center justify-center h-8 px-3 py-2 w-auto rounded-md text-sm text-blue-900 bg-blue-200 hover:bg-blue-100 whitespace-nowrap transition-all duration-100 ease-linear;
+      flex items-center justify-center h-8 px-3 py-2 w-auto rounded-md text-sm text-blue-900 border-2 border-blue-950 bg-blue-200 shadow-[2px_2px_var(--color-blue-950)] hover:bg-blue-100 whitespace-nowrap transition-all duration-100 ease-linear;
     &.button-danger {
       @apply 
-        text-red-900 bg-red-200  hover:bg-red-100
+        text-red-900 border-red-950 bg-red-200  hover:bg-red-100 shadow-[2px_2px_var(--color-red-950)]
     }
     &.button-success {
       @apply 
-        text-green-900 bg-green-200  hover:bg-green-100
+        text-green-900 border-green-950 bg-green-200  hover:bg-green-100 shadow-[2px_2px_var(--color-green-950)]
     }
   }
   .button-plain {
     @apply
-      flex items-center justify-center h-8 px-3 py-2 w-auto rounded-md text-sm text-blue-900 bg-white hover:bg-blue-100 outline outline-blue-200 whitespace-nowrap transition-all duration-100 ease-linear;
+      flex items-center justify-center h-8 px-3 py-2 w-auto rounded-md text-sm text-blue-900 bg-white hover:bg-blue-100 border-2 border-blue-200 shadow-[2px_2px_var(--color-blue-950)] whitespace-nowrap transition-all duration-100 ease-linear;
     &.button-danger {
       @apply 
-        text-red-900 hover:bg-red-100 outline-red-200
+        text-red-900 hover:bg-red-100 border-red-200 shadow-[2px_2px_var(--color-red-950)]
     }
     &.button-success {
       @apply 
-        text-green-900 hover:bg-green-100 outline-green-200
+        text-green-900 hover:bg-green-100 border-green-200 shadow-[2px_2px_var(--color-green-950)]
     }
   }
   .button-md {
@@ -42,7 +42,7 @@
   }
   .form-field {
     @apply
-      h-10 min-h-10 w-full rounded-xl border border-section-border px-2 text-base focus:outline-sky-600;
+      h-10 min-h-10 w-full rounded-lg border-2 border-section-border px-2 text-base focus:outline-sky-600;
   }
   /* 專門修正 iOS Safari 上的 time 與 date 原生外觀對寬度與高度的限制  */
   input[type="time"].form-field,
@@ -54,22 +54,24 @@
 @theme {
   --color-section-bg: #ffffff;
   --color-section-bg-2: #f8f9fa;
-  --color-section-border: var(--color-slate-200);
+  --color-section-border: #39393e;
+  --shadow-section: 2px 2px #39393e;
   
   --text-tiny: 0.625rem;
 
   --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
 }
 
-.dark {
+/* .dark {
   --color-section-bg: #24253a;
   --color-section-bg-2: #1e1f2e;
   --color-section-border: #3b3d57;
-}
+} */
 
 body {
-  background-color: var(--color-slate-100);
+  background-color: #f6f6ff;
   color: var(--color-neutral-600);
+  font-family: "Huninn", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
 }
 
 .page-enter-active,
