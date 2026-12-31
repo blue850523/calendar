@@ -1,0 +1,1 @@
+import{H as e,S as t,_t as n,h as r}from"./DgLsVZTj.js";var i=t({__name:`index`,setup(t){return n(123),(t,n)=>(e(),r(`div`,null,` 搜尋頁 `))}});export{i as default};
